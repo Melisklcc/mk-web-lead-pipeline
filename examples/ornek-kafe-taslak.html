@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Örnek Kafe · Teklif taslağı</title>
+<style>
+:root{--bg:#fbf6ee;--ink:#2b2118;--accent:#c4622d;--card:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.band{background:#2b2118;color:#fff;text-align:center;font-size:13px;padding:6px 10px}
+nav{position:sticky;top:0;background:var(--bg);display:flex;gap:18px;padding:14px 20px;border-bottom:1px solid #e6dccb;align-items:center}
+nav b{margin-right:auto;color:var(--accent)}nav a{color:var(--ink);text-decoration:none}
+section{padding:48px 20px;max-width:760px;margin:auto;scroll-margin-top:70px}
+h1,h2{font-family:Georgia,serif}
+.card{background:var(--card);border-radius:12px;padding:16px;margin:10px 0;display:flex;justify-content:space-between}
+.ph{background:#eadfce;border-radius:12px;height:180px;display:grid;place-items:center;color:#8a7a66}
+button,.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 18px;text-decoration:none;display:inline-block;cursor:pointer}
+input{width:100%;padding:10px;margin:6px 0;border:1px solid #d8ccb8;border-radius:8px}
+.ok{display:none;color:#2f7d4a}
+iframe{width:100%;height:240px;border:0;border-radius:12px}
+@media(max-width:600px){nav{gap:10px;font-size:14px}}
+</style>
+</head>
+<body id="top">
+<div class="band">Teklif taslağı · MK WEB · Yayında değil</div>
+<nav><b>Örnek Kafe</b><a href="#menu" data-tr="Menü" data-en="Menu">Menü</a><a href="#randevu" data-tr="Rezervasyon" data-en="Booking">Rezervasyon</a><a href="#konum" data-tr="Konum" data-en="Location">Konum</a><a href="#top" onclick="lang();return false" id="lg">EN</a></nav>
+<section>
+<h1 data-tr="Güne güzel başlayın" data-en="Start your day well">Güne güzel başlayın</h1>
+<p data-tr="Taze kahve, ev yapımı tatlılar ve sakin bir köşe." data-en="Fresh coffee, homemade desserts and a quiet corner.">Taze kahve, ev yapımı tatlılar ve sakin bir köşe.</p>
+<div class="ph">Fotoğraf yer tutucusu (tasarım gereği)</div>
+<p><a class="btn" href="#randevu" data-tr="Rezervasyon yap" data-en="Book a table">Rezervasyon yap</a></p>
+</section>
+<section id="menu">
+<h2 data-tr="Menü" data-en="Menu">Menü</h2>
+<div class="card"><span>Filtre kahve</span><b>sorunuz</b></div>
+<div class="card"><span>Ev yapımı cheesecake</span><b>sorunuz</b></div>
+<p><small data-tr="Fiyatlar değişiklik gösterebilir." data-en="Prices may vary.">Fiyatlar değişiklik gösterebilir.</small></p>
+</section>
+<section id="randevu">
+<h2 data-tr="Rezervasyon" data-en="Booking">Rezervasyon</h2>
+<form id="rezervasyon-form" onsubmit="event.preventDefault();document.getElementById('okmsg').style.display='block'">
+<input placeholder="Ad" required><input placeholder="Tarih ve saat" required>
+<button>Gönder</button>
+<p class="ok" id="okmsg">Site yayına alındığında bu form rezervasyon isteklerini doğrudan işletmenin WhatsApp'ına iletecek.</p>
+</form>
+</section>
+<section id="konum">
+<h2 data-tr="Konum" data-en="Location">Konum</h2>
+<iframe src="https://maps.google.com/maps?q=Isparta&output=embed" loading="lazy" title="Harita"></iframe>
+</section>
+<script>
+let L="tr";function lang(){L=L==="tr"?"en":"tr";document.querySelectorAll("[data-tr]").forEach(e=>e.textContent=e.dataset[L]);document.getElementById("lg").textContent=L==="tr"?"EN":"TR"}
+</script>
+</body></html>
