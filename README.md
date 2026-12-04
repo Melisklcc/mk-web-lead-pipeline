@@ -5,7 +5,7 @@
 
 **Tanıtım sayfası / Project page:** https://mkweb-portfolyo.meliskilic2828.workers.dev
 
-![Örnek taslak site](docs/ornek-taslak.png)
+![Örnek taslak site](docs/badem-evi.png)
 
 ## Ne yapar? / What it does
 1. **Lead Generation** – İki ilde, kendi web sitesi olmayan işletmeleri bulur; sitesiz olduğunu birden fazla kaynakla doğrular.
