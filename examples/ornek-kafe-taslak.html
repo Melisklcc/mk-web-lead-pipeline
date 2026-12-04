@@ -2,55 +2,410 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Örnek Kafe · Teklif taslağı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Badem Evi · Örnek taslak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap&subset=latin-ext" rel="stylesheet">
 <style>
-:root{--bg:#fbf6ee;--ink:#2b2118;--accent:#c4622d;--card:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-.band{background:#2b2118;color:#fff;text-align:center;font-size:13px;padding:6px 10px}
-nav{position:sticky;top:0;background:var(--bg);display:flex;gap:18px;padding:14px 20px;border-bottom:1px solid #e6dccb;align-items:center}
-nav b{margin-right:auto;color:var(--accent)}nav a{color:var(--ink);text-decoration:none}
-section{padding:48px 20px;max-width:760px;margin:auto;scroll-margin-top:70px}
-h1,h2{font-family:Georgia,serif}
-.card{background:var(--card);border-radius:12px;padding:16px;margin:10px 0;display:flex;justify-content:space-between}
-.ph{background:#eadfce;border-radius:12px;height:180px;display:grid;place-items:center;color:#8a7a66}
-button,.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 18px;text-decoration:none;display:inline-block;cursor:pointer}
-input{width:100%;padding:10px;margin:6px 0;border:1px solid #d8ccb8;border-radius:8px}
-.ok{display:none;color:#2f7d4a}
-iframe{width:100%;height:240px;border:0;border-radius:12px}
-@media(max-width:600px){nav{gap:10px;font-size:14px}}
+:root{
+  --cara:#C39468; --cara2:#A9774C; --rust:#C4652A; --rust2:#A8501C; --sage:#B8CBB3; --sage2:#6F8C6B;
+  --peach:#F2B48C; --cream:#FBF4E8; --paper:#FFFBF4; --ink:#3A2A1E; --mut:#7C6656; --line:#EADBC6; --wood:#4A3324;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.band{background:var(--wood);color:#F6DFC8;font-size:12.5px;text-align:center;padding:7px 16px;letter-spacing:.02em}
+.band b{color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.h2{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(30px,4.4vw,44px);line-height:1.08;color:var(--rust)}
+.h2 em{font-style:normal;color:var(--sage2)}
+.kick{font-family:Caveat,cursive;font-size:26px;color:var(--cara2);line-height:1;margin-bottom:6px}
+.intro{color:var(--mut);max-width:640px;margin-top:12px;font-size:16.5px}
+section{padding:80px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px;border:2px solid var(--rust);cursor:pointer;font-family:inherit}
+.btn.p{background:var(--rust);color:#fff}
+.btn.p:hover{background:var(--rust2);border-color:var(--rust2)}
+.btn.s{color:var(--rust);background:transparent}
+.btn.s:hover{background:#F7E4D3}
+
+/* logo */
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{flex:none}
+.logo .w{font-family:Nunito;font-weight:800;letter-spacing:.06em;color:var(--wood);font-size:17px;line-height:1}
+.logo .w small{display:block;font-family:Caveat,cursive;font-weight:500;letter-spacing:0;font-size:16px;color:var(--cara2);margin-top:1px}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(255,251,244,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
+nav ul{display:flex;gap:2px;list-style:none;margin-left:auto}
+nav ul a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:var(--wood)}
+nav ul a:hover{background:#F4E6D4;color:var(--rust2)}
+.lang{display:flex;border:2px solid var(--cara2);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;padding:5px 11px;font:800 12px Nunito;color:var(--cara2);cursor:pointer}
+.lang button.on{background:var(--cara2);color:#fff}
+
+/* hero */
+.hero{position:relative;padding:64px 0 40px;overflow:hidden}
+.blob{position:absolute;border-radius:50%;z-index:0}
+.b1{width:520px;height:420px;background:var(--sage);opacity:.55;top:-160px;left:-180px;border-radius:46% 54% 60% 40%/50% 45% 55% 50%}
+.b2{width:300px;height:260px;background:var(--peach);opacity:.45;bottom:-80px;right:-60px;border-radius:55% 45% 40% 60%}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.tag{display:inline-block;background:#fff;border:1px solid var(--line);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--wood)}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(40px,6vw,66px);line-height:1.02;color:var(--rust);margin:18px 0 14px}
+.hero h1 span{display:block;font-family:Caveat,cursive;font-weight:700;font-size:.62em;color:var(--sage2);margin-top:6px}
+.lead{font-size:18px;color:var(--mut);max-width:520px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px;max-width:560px}
+.facts div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 10px;text-align:center}
+.facts b{display:block;font-family:Fraunces,serif;font-size:17px;white-space:nowrap;color:var(--wood)}
+.facts span{font-size:12px;color:var(--mut);line-height:1.3;display:block}
+.photo{position:relative;aspect-ratio:4/5;border-radius:200px 200px 26px 26px;background:repeating-linear-gradient(135deg,#E9D6BE 0 14px,#E2CBAF 14px 28px);border:6px solid #fff;box-shadow:0 30px 60px -30px rgba(74,51,36,.45);display:flex;align-items:flex-end;justify-content:center;padding:18px}
+.photo .stamp{position:absolute;top:24px;right:-14px;transform:rotate(8deg);z-index:2}
+.ph{background:linear-gradient(135deg,#F6E3CC,#EFC9A6);font-size:64px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-weight:700;padding:10px}
+
+
+/* house */
+.house{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.house .ph{aspect-ratio:1/1;border-radius:26px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.feats div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.feats b{display:block;color:var(--wood)}
+.feats span{font-size:14px;color:var(--mut)}
+.quote{margin-top:22px;border-left:4px solid var(--sage);padding:6px 0 6px 16px;font-family:Caveat,cursive;font-size:24px;color:var(--wood);line-height:1.25}
+.quote small{display:block;font-family:Nunito;font-size:12.5px;color:var(--mut);margin-top:4px}
+
+/* signature */
+.sig-bg{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sig{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/10}
+.card .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card h3{font-family:Fraunces,serif;font-size:21px;color:var(--wood)}
+.card p{font-size:14px;color:var(--mut);flex:1}
+.pr{font-family:Fraunces,serif;font-weight:800;color:var(--rust);font-size:20px;margin-top:6px}
+
+/* full menu */
+.fmhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.fmnote{font-size:13px;color:var(--mut)}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 20px}
+.mt{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;font:700 14px Nunito;color:var(--wood);cursor:pointer}
+.mt.on{background:var(--rust);border-color:var(--rust);color:#fff}
+.mlist{background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px 26px 22px}
+.mg h4{font-family:Caveat,cursive;font-size:26px;color:var(--sage2);margin:18px 0 4px}
+.ml{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.ml li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.ml b{font-weight:800;color:var(--wood)}
+.ml small{display:block;color:var(--mut);font-size:13px;line-height:1.4;margin-top:2px}
+.ml .p{font-family:Fraunces,serif;font-weight:800;color:var(--rust);white-space:nowrap}
+.ml .p.ask{font-family:Nunito;font-size:13px;color:var(--mut);font-weight:700}
+
+/* workshops */
+.ws{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.wcard{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;position:relative;overflow:hidden}
+.wcard:before{content:"";position:absolute;width:150px;height:120px;right:-50px;top:-50px;border-radius:50%;background:var(--sage);opacity:.45}
+.wcard .t{font-family:Fraunces,serif;font-weight:800;color:var(--rust);font-size:24px;line-height:1.05;position:relative}
+.wcard .t small{display:block;font-size:13px;letter-spacing:.14em;color:var(--cara2);font-family:Nunito;margin-bottom:4px}
+.wcard p{font-size:14.5px;color:var(--mut);margin-top:10px;position:relative}
+.wcard ul{margin:10px 0 0 18px;font-size:14px;color:var(--ink)}
+.wcard .meta{margin-top:12px;font-size:13px;font-weight:700;color:var(--wood);background:#fff;border:1px dashed var(--cara);border-radius:12px;padding:8px 10px}
+.wcard.big{grid-column:span 2}
+
+/* campaign */
+.camp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cbox{border-radius:26px;padding:30px;position:relative;overflow:hidden}
+.cbox.a{background:var(--rust);color:#fff}
+.cbox.b{background:var(--sage);color:var(--wood)}
+.cbox .big{font-family:Fraunces,serif;font-weight:800;font-size:30px;line-height:1.1;margin:6px 0 10px}
+.cbox .k{font-family:Caveat,cursive;font-size:24px;opacity:.9}
+.cbox small{display:block;margin-top:12px;font-size:12.5px;opacity:.85}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.info{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:14px}
+.info div b{display:block;font-size:12px;letter-spacing:.14em;color:var(--cara2)}
+.map{border-radius:24px;min-height:300px;position:relative;background:#EDE3D3;overflow:hidden;border:1px solid var(--line)}
+.map:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48%,#fff 48% 52%,transparent 52%),linear-gradient(0deg,transparent 58%,#fff 58% 62%,transparent 62%),linear-gradient(35deg,transparent 30%,#F7EEE2 30% 33%,transparent 33%)}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);background:var(--rust);color:#fff;font-weight:800;padding:8px 14px;border-radius:14px 14px 14px 0;font-size:14px;white-space:nowrap}
+.res{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:28px}
+form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:5px;font-size:13px;font-weight:800;color:var(--wood)}
+input,select{font:600 15px Nunito;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+.ok{display:none;background:#EEF4EC;border:1px solid var(--sage);border-radius:12px;padding:10px 12px;font-size:14px}
+.side{background:var(--wood);color:#F6E7D6;border-radius:24px;padding:24px;display:grid;gap:14px;align-content:start}
+.side b{display:block;color:#fff}
+
+footer{background:var(--wood);color:#E9D6C2;padding:34px 0;margin-top:20px}
+footer .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer .logo .w{color:#fff}
+footer small{display:block;opacity:.75;margin-top:4px}
+
+@media(max-width:900px){
+  nav ul{display:none}
+  .lang{margin-left:auto}
+  .hero .wrap,.house,.visit,.res,.camp{grid-template-columns:1fr}
+  .photo{max-width:380px;margin:0 auto;width:100%}
+  .sig,.ws{grid-template-columns:1fr 1fr}
+  .wcard.big{grid-column:span 2}
+}
+@media(max-width:620px){
+  section{padding:56px 0}
+  .wrap{padding:0 16px}
+  .facts{grid-template-columns:1fr 1fr}
+  .sig,.ws,.feats,.ml,.row{grid-template-columns:1fr}
+  .wcard.big{grid-column:auto}
+  .mlist{padding:6px 16px 18px}
+}
+section[id],.sv,#top{scroll-margin-top:84px}
 </style>
 </head>
-<body id="top">
-<div class="band">Teklif taslağı · MK WEB · Yayında değil</div>
-<nav><b>Örnek Kafe</b><a href="#menu" data-tr="Menü" data-en="Menu">Menü</a><a href="#randevu" data-tr="Rezervasyon" data-en="Booking">Rezervasyon</a><a href="#konum" data-tr="Konum" data-en="Location">Konum</a><a href="#top" onclick="lang();return false" id="lg">EN</a></nav>
-<section>
-<h1 data-tr="Güne güzel başlayın" data-en="Start your day well">Güne güzel başlayın</h1>
-<p data-tr="Taze kahve, ev yapımı tatlılar ve sakin bir köşe." data-en="Fresh coffee, homemade desserts and a quiet corner.">Taze kahve, ev yapımı tatlılar ve sakin bir köşe.</p>
-<div class="ph">Fotoğraf yer tutucusu (tasarım gereği)</div>
-<p><a class="btn" href="#randevu" data-tr="Rezervasyon yap" data-en="Book a table">Rezervasyon yap</a></p>
-</section>
-<section id="menu">
-<h2 data-tr="Menü" data-en="Menu">Menü</h2>
-<div class="card"><span>Filtre kahve</span><b>sorunuz</b></div>
-<div class="card"><span>Ev yapımı cheesecake</span><b>sorunuz</b></div>
-<p><small data-tr="Fiyatlar değişiklik gösterebilir." data-en="Prices may vary.">Fiyatlar değişiklik gösterebilir.</small></p>
-</section>
-<section id="randevu">
-<h2 data-tr="Rezervasyon" data-en="Booking">Rezervasyon</h2>
-<form id="rezervasyon-form" onsubmit="event.preventDefault();document.getElementById('okmsg').style.display='block'">
-<input placeholder="Ad" required><input placeholder="Tarih ve saat" required>
-<button>Gönder</button>
-<p class="ok" id="okmsg">Site yayına alındığında bu form rezervasyon isteklerini doğrudan işletmenin WhatsApp'ına iletecek.</p>
-</form>
-</section>
-<section id="konum">
-<h2 data-tr="Konum" data-en="Location">Konum</h2>
-<iframe src="https://maps.google.com/maps?q=Isparta&output=embed" loading="lazy" title="Harita"></iframe>
-</section>
+<body>
+
+<div class="band"><b>Teklif taslağı · MK WEB · Yayında değil.</b> <span data-tr="Örnek (kurgusal) işletme: tüm içerik, fiyat ve iletişim bilgileri örnektir." data-en="Sample (fictional) business: all content, prices and contact details are examples.">Örnek (kurgusal) işletme: tüm içerik, fiyat ve iletişim bilgileri örnektir.</span></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Badem Evi Cafe &amp; Workshop">
+    <svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#C39468"/><g fill="none" stroke="#FBF4E8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 50 L50 28 L76 50"/><path d="M30 46 V70 H70 V46"/><path d="M62 36 V24 H69 V42"/><path d="M64 19 q3 -3 0 -6 q-3 -3 0 -6"/><path d="M38 70 V56 H50 V70"/><path d="M55 54 h9 v8 h-9 z"/><path d="M30 76 h18 q4 0 4 -3 M54 76 h16"/></g><text x="50" y="91" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="9" fill="#FBF4E8" letter-spacing=".5">BADEM EVİ</text></svg>
+    <span class="w">BADEM EVİ<small>Cafe &amp; Workshop</small></span>
+  </a>
+  <ul>
+    <li><a href="#ev" data-tr="Evimiz" data-en="Our house">Evimiz</a></li>
+    <li><a href="#menu" data-tr="Menü" data-en="Menu">Menü</a></li>
+    <li><a href="#atolyeler" data-tr="Atölyeler" data-en="Workshops">Atölyeler</a></li>
+    <li><a href="#kampanya" data-tr="Kampanya" data-en="Offers">Kampanya</a></li>
+    <li><a href="#neredeyiz" data-tr="Neredeyiz?" data-en="Find us">Neredeyiz?</a></li>
+  </ul>
+  <div class="lang"><button class="on" data-l="tr">TR</button><button data-l="en">EN</button></div>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag">🏠 <span data-tr="Isparta · Tarihi ev · Kafe &amp; Atölye" data-en="Isparta · Historic house · Café &amp; Workshop">Isparta · Tarihi ev · Kafe &amp; Atölye</span></span>
+      <h1 data-tr="Eski bir evde, yeni bir mola.<span>kahve, tatlı ve el emeği</span>" data-en="A new break in an old house.<span>coffee, cakes &amp; handmade things</span>">Eski bir evde, yeni bir mola.<span>kahve, tatlı ve el emeği</span></h1>
+      <p class="lead" data-tr="Restore edilmiş eski bir Isparta evinde spesiyal kahveler, el yapımı limonatalar, ev yapımı börek ve tatlılar. Akşamları mum, alçı rölyef, vitray ve keçe atölyeleri." data-en="Specialty coffees, homemade lemonades, pastries and cakes in a restored old Isparta house. In the evenings: candle, plaster relief, stained glass and felt workshops.">Restore edilmiş eski bir Isparta evinde spesiyal kahveler, el yapımı limonatalar, ev yapımı börek ve tatlılar. Akşamları mum, alçı rölyef, vitray ve keçe atölyeleri.</p>
+      <div class="cta">
+        <a class="btn p" href="#menu" data-tr="Menüye göz at" data-en="See the menu">Menüye göz at</a>
+        <a class="btn s" href="#atolyeler" data-tr="Atölyelere katıl" data-en="Join a workshop">Atölyelere katıl</a>
+      </div>
+      <div class="facts">
+        <div><b>12:00–00:00</b><span data-tr="her gün açık" data-en="open every day">her gün açık</span></div>
+        <div><b>4,8 ★</b><span data-tr="240 Google yorumu" data-en="240 Google reviews">240 Google yorumu</span></div>
+        <div><b>2.400+</b><span data-tr="Instagram takipçisi" data-en="Instagram followers">Instagram takipçisi</span></div>
+        <div><b>🐾</b><span data-tr="Evcil dostlar gelebilir" data-en="Pet friendly">Evcil dostlar gelebilir</span></div>
+      </div>
+    </div>
+    <div class="photo"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;border-radius:194px 194px 20px 20px" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8D9B4"/><stop offset="1" stop-color="#FBEFD9"/></linearGradient></defs><rect width="400" height="500" fill="url(#sk)"/><circle cx="290" cy="150" r="46" fill="#F2B48C" opacity=".8"/><path d="M0 330 Q100 290 200 320 T400 310 V500 H0Z" fill="#B8CBB3"/><g><rect x="95" y="230" width="210" height="150" fill="#C39468"/><path d="M80 235 L200 140 L320 235Z" fill="#A9774C"/><rect x="260" y="150" width="22" height="55" fill="#8C5F3B"/><path d="M271 140 q10 -14 0 -26 q-10 -12 0 -24" stroke="#fff" stroke-width="5" fill="none" opacity=".7" stroke-linecap="round"/><rect x="170" y="290" width="60" height="90" rx="30 30 0 0" fill="#4A3324"/><rect x="115" y="262" width="38" height="46" rx="4" fill="#FBF4E8"/><rect x="247" y="262" width="38" height="46" rx="4" fill="#FBF4E8"/><path d="M134 262v46M115 285h38M266 262v46M247 285h38" stroke="#C4652A" stroke-width="3"/></g><rect y="380" width="400" height="120" fill="#4A3324"/><g transform="translate(70 395)"><ellipse cx="60" cy="52" rx="62" ry="10" fill="#000" opacity=".15"/><path d="M10 10h100l-10 44H20z" fill="#fff"/><path d="M110 18q28 2 18 22t-22 10" fill="none" stroke="#fff" stroke-width="8"/><path d="M40 -6q8-12 0-24M64 -6q8-12 0-24M88 -6q8-12 0-24" stroke="#F2B48C" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(250 420)"><path d="M0 30L70 0 110 30z" fill="#F2B48C"/><rect y="30" width="110" height="26" fill="#C4652A"/><circle cx="70" cy="-4" r="9" fill="#A8501C"/></g></svg>
+      <svg class="stamp" width="112" height="112" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#C39468"/><g fill="none" stroke="#FBF4E8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 50 L50 28 L76 50"/><path d="M30 46 V70 H70 V46"/><path d="M62 36 V24 H69 V42"/><path d="M64 19 q3 -3 0 -6 q-3 -3 0 -6"/><path d="M38 70 V56 H50 V70"/><path d="M55 54 h9 v8 h-9 z"/><path d="M30 76 h18 q4 0 4 -3 M54 76 h16"/></g><text x="50" y="91" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="9" fill="#FBF4E8" letter-spacing=".5">BADEM EVİ</text></svg>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+</div>
+
+<section id="ev"><div class="wrap house">
+  <div class="ph" aria-hidden="true" style="font-size:90px">🏡</div>
+  <div>
+    <div class="kick" data-tr="Evimiz" data-en="Our house">Evimiz</div>
+    <h2 class="h2" data-tr="Kapıdan girince <em>evdesiniz.</em>" data-en="Step inside and <em>you're home.</em>">Kapıdan girince <em>evdesiniz.</em></h2>
+    <p class="intro" data-tr="Badem Evi, Isparta'da restore edilmiş tarihi bir evde hizmet veren sıcak, ev konseptli bir butik kafe ve atölye alanı. Ahşap tavanlar, eski çerçeveler, plak çalar ve sakin bir köşe: kitabınızı ya da bilgisayarınızı alıp gelin." data-en="Badem Evi is a warm, home-style boutique café and workshop space in a restored historic house in Isparta. Wooden ceilings, old frames, a record player and a quiet corner: bring your book or your laptop.">Badem Evi, Isparta'da restore edilmiş tarihi bir evde hizmet veren sıcak, ev konseptli bir butik kafe ve atölye alanı. Ahşap tavanlar, eski çerçeveler, plak çalar ve sakin bir köşe: kitabınızı ya da bilgisayarınızı alıp gelin.</p>
+    <div class="feats">
+      <div><b data-tr="🐾 Pet friendly" data-en="🐾 Pet friendly">🐾 Pet friendly</b><span data-tr="Patili dostlarınızla gelebilirsiniz." data-en="Your furry friends are welcome.">Patili dostlarınızla gelebilirsiniz.</span></div>
+      <div><b data-tr="💻 Çalışmaya uygun" data-en="💻 Work friendly">💻 Çalışmaya uygun</b><span data-tr="Sessiz, rahat; dizüstü bilgisayarla çalışmak için ideal." data-en="Quiet and cosy; great for working on your laptop.">Sessiz, rahat; dizüstü bilgisayarla çalışmak için ideal.</span></div>
+      <div><b data-tr="☀️ Açılır tavan" data-en="☀️ Opening roof">☀️ Açılır tavan</b><span data-tr="Güzel havalarda tavan açılıyor." data-en="The roof opens on sunny days.">Güzel havalarda tavan açılıyor.</span></div>
+      <div><b data-tr="🎉 Özel günler" data-en="🎉 Special days">🎉 Özel günler</b><span data-tr="Doğum günü ve kutlamalar için rezervasyon alınır." data-en="Bookings for birthdays and celebrations.">Doğum günü ve kutlamalar için rezervasyon alınır.</span></div>
+    </div>
+    <div class="quote" data-tr="“Çok şirin bir kafe. Lezzet güzel, güler yüz güzel.”<small>Örnek yorum</small>" data-en="“A lovely, charming café. Great taste, friendly faces.”<small>Sample review</small>">“Çok şirin bir kafe. Lezzet güzel, güler yüz güzel.”<small>Örnek yorum</small></div>
+  </div>
+</div></section>
+
+<section id="menu" class="sig-bg"><div class="wrap">
+  <div class="kick" data-tr="Badem Evi'ne özel" data-en="Only at Badem Evi">Badem Evi'ne özel</div>
+  <h2 class="h2" data-tr="Bir dilim daha <em>dedirtenler</em>" data-en="The ones that make you <em>want another slice</em>">Bir dilim daha <em>dedirtenler</em></h2>
+  <div class="sig">
+    <div class="card"><div class="ph" aria-hidden="true">🍰</div><div class="b"><h3>Karpatka</h3><p data-tr="Badem Evi'ne özel: çıtır katmanlar, bol krema. Üç adet servis edilir." data-en="Our own: crisp layers, lots of cream. Served as three pieces.">Badem Evi'ne özel: çıtır katmanlar, bol krema. Üç adet servis edilir.</p><div class="pr">360₺</div></div></div>
+    <div class="card"><div class="ph" aria-hidden="true">🥟</div><div class="b"><h3 data-tr="El Yapımı Mantı" data-en="Handmade Mantı">El Yapımı Mantı</h3><p data-tr="“Bugün ne yesek?” sorusunun cevabı." data-en="The answer to “what shall we eat today?”">“Bugün ne yesek?” sorusunun cevabı.</p><div class="pr">380₺</div></div></div>
+    <div class="card"><div class="ph" aria-hidden="true">☕</div><div class="b"><h3>Coconut Latte</h3><p data-tr="Gerçek hindistancevizi yağı ile hazırlanır. Buzlusu 230₺." data-en="Made with real coconut oil. Iced version 230₺.">Gerçek hindistancevizi yağı ile hazırlanır. Buzlusu 230₺.</p><div class="pr">210₺</div></div></div>
+    <div class="card"><div class="ph" aria-hidden="true">🍰</div><div class="b"><h3>San Sebastian Cheesecake</h3><p data-tr="Belçika çikolatası ile servis edilir." data-en="Served with Belgian chocolate.">Belçika çikolatası ile servis edilir.</p><div class="pr">320₺</div></div></div>
+    <div class="card"><div class="ph" aria-hidden="true">🍋</div><div class="b"><h3 data-tr="El Yapımı Limonata" data-en="Homemade Lemonade">El Yapımı Limonata</h3><p data-tr="Meyvelisi mevsimin taze meyveleriyle: 230₺." data-en="Fruit version with fresh seasonal fruit: 230₺.">Meyvelisi mevsimin taze meyveleriyle: 230₺.</p><div class="pr">200₺</div></div></div>
+    <div class="card"><div class="ph" aria-hidden="true">🍽️</div><div class="b"><h3 data-tr="Gün Tabağı" data-en="Day Plate">Gün Tabağı</h3><p data-tr="Yanında 3 çay ikram. Özel günleriniz için rezervasyonla hazırlanır." data-en="Comes with 3 complimentary teas. Prepared by reservation for your special days.">Yanında 3 çay ikram. Özel günleriniz için rezervasyonla hazırlanır.</p><div class="pr">450₺</div></div></div>
+  </div>
+
+  <div style="margin-top:64px">
+    <div class="fmhead">
+      <h3 class="h2" style="font-size:32px" data-tr="Tüm <em>menü</em>" data-en="Full <em>menu</em>">Tüm <em>menü</em></h3>
+      <span class="fmnote" data-tr="72 ürün · Fiyatlar değişiklik gösterebilir; güncel fiyat için lütfen sorunuz." data-en="72 items · Prices may vary; please ask for current prices.">72 ürün · Fiyatlar değişiklik gösterebilir; güncel fiyat için lütfen sorunuz.</span>
+    </div>
+    <div class="mtabs" id="mtabs"></div>
+    <div class="mlist" id="mlist"></div>
+  </div>
+</div></section>
+
+<section id="atolyeler"><div class="wrap">
+  <div class="kick" data-tr="Workshop" data-en="Workshop">Workshop</div>
+  <h2 class="h2" data-tr="Kahveni al, <em>kendi eserini yap.</em>" data-en="Grab a coffee, <em>make something of your own.</em>">Kahveni al, <em>kendi eserini yap.</em></h2>
+  <p class="intro" data-tr="Başlangıç seviyesine uygun, kontenjanı sınırlı atölyeler. Tarihler Instagram'da duyurulur; yer ayırmak için rezervasyon yapmanız yeterli." data-en="Beginner-friendly workshops with limited places. Dates are announced on Instagram; just book to save your spot.">Başlangıç seviyesine uygun, kontenjanı sınırlı atölyeler. Tarihler Instagram'da duyurulur; yer ayırmak için rezervasyon yapmanız yeterli.</p>
+  <div class="ws">
+    <div class="wcard">
+      <div class="t"><small>SOYA</small><span data-tr="Mum Workshop" data-en="Candle Workshop">Mum Workshop</span></div>
+      <p data-tr="%100 doğal, MSDS belgeli soya wax ile kendi kokulu mumunuzu yapıyorsunuz. Süslemeleri de atölyede birlikte soya mumdan üretip sedef boyalarla renklendiriyoruz; kurutulmuş çiçek gibi yanıcı malzeme kullanmıyoruz." data-en="Make your own scented candle with 100% natural, MSDS-certified soy wax. We also make the decorations together from soy wax and colour them with pearl paints; no flammable dried flowers.">%100 doğal, MSDS belgeli soya wax ile kendi kokulu mumunuzu yapıyorsunuz. Süslemeleri de atölyede birlikte soya mumdan üretip sedef boyalarla renklendiriyoruz; kurutulmuş çiçek gibi yanıcı malzeme kullanmıyoruz.</p>
+      <ul>
+        <li data-tr="Doğal uçucu esans ve dilediğiniz renkler" data-en="Natural essential oils and colours of your choice">Doğal uçucu esans ve dilediğiniz renkler</li>
+        <li data-tr="240 ml cam bardak; mumunuz sizde kalır" data-en="240 ml glass; you take your candle home">240 ml cam bardak; mumunuz sizde kalır</li>
+        <li data-tr="Cuma akşamları 20:00" data-en="Friday evenings 20:00">Cuma akşamları 20:00</li>
+      </ul>
+    </div>
+    <div class="wcard">
+      <div class="t"><small data-tr="ALÇI" data-en="PLASTER">ALÇI</small><span data-tr="Rölyef Tablo" data-en="Relief Art">Rölyef Tablo</span></div>
+      <p data-tr="25×35 cm tuval üzerine kendi tasarımınız ya da örneklerimizden biri; sonra su bazlı boyalarla renklendirme." data-en="Your own design or one of our samples on a 25×35 cm canvas, then coloured with water-based paints.">25×35 cm tuval üzerine kendi tasarımınız ya da örneklerimizden biri; sonra su bazlı boyalarla renklendirme.</p>
+      <div class="meta" data-tr="Tarihler Instagram'da duyurulur" data-en="Dates announced on Instagram">Tarihler Instagram'da duyurulur</div>
+    </div>
+    <div class="wcard">
+      <div class="t"><small data-tr="CAM" data-en="GLASS">CAM</small><span data-tr="Vitray Boyama" data-en="Stained Glass">Vitray Boyama</span></div>
+      <p data-tr="Cam üzerine vitray boyalarla renkli desenler." data-en="Colourful patterns on glass with stained-glass paints.">Cam üzerine vitray boyalarla renkli desenler.</p>
+      <div class="meta" data-tr="Tarihler Instagram'da duyurulur" data-en="Dates announced on Instagram">Tarihler Instagram'da duyurulur</div>
+    </div>
+    <div class="wcard">
+      <div class="t"><small data-tr="YÜN" data-en="WOOL">YÜN</small><span data-tr="Keçe Workshop" data-en="Felt Workshop">Keçe Workshop</span></div>
+      <p data-tr="Yünle el emeği keçe çalışmaları." data-en="Handmade felt crafts with wool.">Yünle el emeği keçe çalışmaları.</p>
+      <div class="meta" data-tr="Tarihler Instagram'da duyurulur" data-en="Dates announced on Instagram">Tarihler Instagram'da duyurulur</div>
+    </div>
+    <div class="wcard">
+      <div class="t"><small data-tr="TUVAL" data-en="CANVAS">TUVAL</small><span data-tr="Resim Atölyesi" data-en="Painting Class">Resim Atölyesi</span></div>
+      <p data-tr="Fırçanızı alın, bir akşamı renklere ayırın." data-en="Pick up a brush and give an evening to colour.">Fırçanızı alın, bir akşamı renklere ayırın.</p>
+      <div class="meta" data-tr="Tarihler Instagram'da duyurulur" data-en="Dates announced on Instagram">Tarihler Instagram'da duyurulur</div>
+    </div>
+    <div class="wcard">
+      <div class="t"><small data-tr="NEFES" data-en="BREATHE">NEFES</small><span data-tr="Yoga Workshop" data-en="Yoga Workshop">Yoga Workshop</span></div>
+      <p data-tr="Eski evin sakinliğinde yoga buluşmaları." data-en="Yoga sessions in the calm of the old house.">Eski evin sakinliğinde yoga buluşmaları.</p>
+      <div class="meta" data-tr="Tarihler Instagram'da duyurulur" data-en="Dates announced on Instagram">Tarihler Instagram'da duyurulur</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="kampanya" style="padding-top:0"><div class="wrap">
+  <div class="camp">
+    <div class="cbox a">
+      <div class="k" data-tr="Öğrencilere" data-en="For students">Öğrencilere</div>
+      <div class="big" data-tr="Tatlının yanına filtre kahve bizden ☕" data-en="Filter coffee on us with any dessert ☕">Tatlının yanına filtre kahve bizden ☕</div>
+      <p data-tr="Her gün 13:00–18:00 arası, dilediğiniz tatlının yanında filtre kahve hediye." data-en="Every day 13:00–18:00, a free filter coffee with any dessert.">Her gün 13:00–18:00 arası, dilediğiniz tatlının yanında filtre kahve hediye.</p>
+      <small data-tr="Örnek kampanya metni." data-en="Sample campaign text.">Örnek kampanya metni.</small>
+    </div>
+    <div class="cbox b">
+      <div class="k" data-tr="Özel günleriniz" data-en="Your special days">Özel günleriniz</div>
+      <div class="big" data-tr="Kutlamanız eski bir evde olsun 🎂" data-en="Celebrate in an old house 🎂">Kutlamanız eski bir evde olsun 🎂</div>
+      <p data-tr="Doğum günü ve özel günler için masa ve Gün Tabağı rezervasyonla hazırlanır. Detaylar için bize yazın." data-en="Tables and Day Plates for birthdays and special days are prepared by reservation. Message us for details.">Doğum günü ve özel günler için masa ve Gün Tabağı rezervasyonla hazırlanır. Detaylar için bize yazın.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="neredeyiz" style="padding-top:0"><div class="wrap">
+  <div class="kick" data-tr="Neredeyiz?" data-en="Find us">Neredeyiz?</div>
+  <h2 class="h2" data-tr="Şehrin ara sokağında, <em>eski bir ev.</em>" data-en="On a quiet side street, <em>an old house.</em>">Şehrin ara sokağında, <em>eski bir ev.</em></h2>
+  <div class="visit" style="margin-top:28px">
+    <div class="info">
+      <div><b data-tr="ADRES" data-en="ADDRESS">ADRES</b>Örnek Mah. 100. Sk. No:1, Merkez / Isparta</div>
+      <div><b data-tr="SAATLER" data-en="HOURS">SAATLER</b><span data-tr="Her gün 12:00 – 00:00" data-en="Every day 12:00 – 00:00">Her gün 12:00 – 00:00</span></div>
+      <div><b>INSTAGRAM</b>@ornek.bademevi</div>
+      <div><b data-tr="ÖDEME VE ULAŞIM" data-en="PAYMENT &amp; PARKING">ÖDEME VE ULAŞIM</b><span data-tr="Kredi kartı, banka kartı ve temassız ödeme. Cadde üzerinde ücretsiz park yeri." data-en="Credit card, debit card and contactless. Free street parking.">Kredi kartı, banka kartı ve temassız ödeme. Cadde üzerinde ücretsiz park yeri.</span></div>
+    </div>
+    <div class="map"><iframe title="Badem Evi harita" src="https://maps.google.com/maps?q=Isparta%20Merkez&amp;output=embed" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+
+  <div class="res" id="rezervasyon">
+    <form onsubmit="event.preventDefault();document.querySelector('.ok').style.display='block'">
+      <div class="h2" style="font-size:26px" data-tr="Masa ya da atölye ayırt" data-en="Book a table or a workshop">Masa ya da atölye ayırt</div>
+      <div class="row">
+        <label><span data-tr="Tarih" data-en="Date">Tarih</span><input type="date" required></label>
+        <label><span data-tr="Saat" data-en="Time">Saat</span><input type="time" min="12:00" required></label>
+      </div>
+      <div class="row">
+        <label><span data-tr="Kişi sayısı" data-en="Guests">Kişi sayısı</span><select><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></label>
+        <label><span data-tr="Ne için?" data-en="What for?">Ne için?</span><select id="neicin">
+          <option data-tr="Kafe masası" data-en="Café table">Kafe masası</option>
+          <option data-tr="Özel gün / Gün Tabağı" data-en="Special day / Day Plate">Özel gün / Gün Tabağı</option>
+          <option data-tr="Mum atölyesi" data-en="Candle workshop">Mum atölyesi</option>
+          <option data-tr="Alçı rölyef atölyesi" data-en="Plaster relief workshop">Alçı rölyef atölyesi</option>
+          <option data-tr="Diğer atölyeler" data-en="Other workshops">Diğer atölyeler</option>
+        </select></label>
+      </div>
+      <button class="btn p" type="submit" style="justify-content:center" data-tr="Rezervasyon isteği gönder" data-en="Send booking request">Rezervasyon isteği gönder</button>
+      <div class="ok" data-tr="Site yayına alındığında bu form rezervasyon isteklerini doğrudan WhatsApp'ınıza iletecek." data-en="Once the site is live, this form will send booking requests straight to your WhatsApp.">Site yayına alındığında bu form rezervasyon isteklerini doğrudan WhatsApp'ınıza iletecek.</div>
+    </form>
+    <div class="side">
+      <div><b data-tr="Atölyeler" data-en="Workshops">Atölyeler</b><span data-tr="Kontenjan sınırlı; tarihler Instagram'da duyurulur." data-en="Limited places; dates are announced on Instagram.">Kontenjan sınırlı; tarihler Instagram'da duyurulur.</span></div>
+      <div><b data-tr="Patili misafirler" data-en="Furry guests">Patili misafirler</b><span data-tr="Köpeğinizle gelebilirsiniz." data-en="Dogs are welcome.">Köpeğinizle gelebilirsiniz.</span></div>
+      <div><b data-tr="Açık" data-en="Open">Açık</b><span data-tr="Haftanın her günü 12:00 – 00:00." data-en="Every day 12:00 – 00:00.">Haftanın her günü 12:00 – 00:00.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="logo"><svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#C39468"/><g fill="none" stroke="#FBF4E8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 50 L50 28 L76 50"/><path d="M30 46 V70 H70 V46"/><path d="M62 36 V24 H69 V42"/><path d="M64 19 q3 -3 0 -6 q-3 -3 0 -6"/><path d="M38 70 V56 H50 V70"/><path d="M55 54 h9 v8 h-9 z"/><path d="M30 76 h18 q4 0 4 -3 M54 76 h16"/></g><text x="50" y="91" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="9" fill="#FBF4E8" letter-spacing=".5">BADEM EVİ</text></svg><span class="w">BADEM EVİ<small style="color:#E9C9A6">Cafe &amp; Workshop</small></span></span>
+  <div><div>Örnek Mah. 100. Sk. No:1, Merkez / Isparta · @ornek.bademevi</div><small data-tr="Teklif taslağı · MK WEB tarafından hazırlandı · Yayında değil" data-en="Proposal draft · prepared by MK WEB · not live">Teklif taslağı · MK WEB tarafından hazırlandı · Yayında değil</small></div>
+</div></footer>
+
 <script>
-let L="tr";function lang(){L=L==="tr"?"en":"tr";document.querySelectorAll("[data-tr]").forEach(e=>e.textContent=e.dataset[L]);document.getElementById("lg").textContent=L==="tr"?"EN":"TR"}
+// Örnek menü. [ad, fiyat, açıklama TR, açıklama EN]
+const SYRUP=["İlave şurup seçeneği","Extra syrup available"], COCO=["Gerçek hindistancevizi yağı ile hazırlanır.","Made with real coconut oil."];
+const MS_TR="Çikolata, beyaz çikolata, karamel, hindistancevizi, fındık, vişne, limon, frambuaz, muz, çilek, şeftali, karpuz, kavun, yaban mersini, nar";
+const MS_EN="Chocolate, white chocolate, caramel, coconut, hazelnut, sour cherry, lemon, raspberry, banana, strawberry, peach, watermelon, melon, blueberry, pomegranate";
+const MA_TR="Çilek, vanilya, karpuz, vişne, muz, şeftali, kavun, yaban mersini";
+const MA_EN="Strawberry, vanilla, watermelon, sour cherry, banana, peach, melon, blueberry";
+const MENU=[
+ {id:"kahve",ic:"☕",tr:"Kahve",en:"Coffee",g:[{tr:"Kahve",en:"Coffee",i:[
+  ["Espresso",85],["Double Espresso",115],["Espresso Ristretto",95],["Espresso Lungo",105],["Americano",150],["Flat White",165],
+  ["Cafe Latte",165,...SYRUP],["Cafe Au Lait",150],["Cappuccino",170],["White Chocolate Mocha",180],
+  ["Filtre Kahve",140,"","Filter coffee"],["Menengiç Kahvesi",130,"","Terebinth coffee"],["Dibek Kahvesi",120,"","Stone-ground Turkish coffee"]]}]},
+ {id:"spesiyal",ic:"✨",tr:"Spesiyal Kahveler",en:"Specialty Coffees",g:[
+  {tr:"Spesiyal latteler",en:"Specialty lattes",i:[["Coconut Americano",170,...COCO],["Coconut Latte",210,...COCO],["Salted Caramel Latte",200],["Pumpkin Spice Latte",200],["Ginger Bread Latte",200],["Irish Cream Latte",200],["Toffee Nut Latte",200]]},
+  {tr:"Türk kahvesi",en:"Turkish coffee",i:[["Türk Kahvesi",100,"","Turkish coffee"],["Double Türk Kahvesi",130,"","Double Turkish coffee"],["Sütlü Türk Kahvesi",120,"","Turkish coffee with milk"],["Double Sütlü Kahvesi",160,"İlave süt seçeneği","Double, with milk; extra milk available"]]},
+  {tr:"Soğuk kahveler",en:"Iced coffees",i:[["Iced Espresso",110],["Iced Americano",170],["Iced Cafe Latte",180,...SYRUP],["Iced Coconut Americano",220,...COCO],["Iced Coconut Latte",230,...COCO],["Iced Salted Caramel Latte",220],["Iced Pumpkin Spice Latte",220],["Iced Ginger Bread Latte",220],["Iced Irish Cream Latte",220],["Iced Toffee Nut Latte",220],["Iced White Chocolate Mocha",180],["Iced Cappuccino",170],["Cold Brew",170],["Affogotta",200]]}]},
+ {id:"cay",ic:"🫖",tr:"Çay",en:"Tea",g:[{tr:"Çay",en:"Tea",i:[["Çay",40,"","Turkish tea"],["Fincan Çay",60,"","Tea in a cup"],["İngiliz Çay",130,"","English tea"],["Bitki Çay",140,"","Herbal tea"]]}]},
+ {id:"ozel",ic:"🥤",tr:"Badem Evi Spesiyal",en:"Badem Evi Specials",g:[{tr:"Badem Evi Spesiyal",en:"Badem Evi Specials",i:[
+  ["Milk Shake",240,MS_TR,MS_EN],["Frozen",230,"Limon, muz, çilek, şeftali, elma, karpuz, kavun","Lemon, banana, strawberry, peach, apple, watermelon, melon"],
+  ["Çilekli Smoothie",270,"Çilek, muz, chia tohumu, yoğurt ve bal. Yaz aylarında servis edilir.","Strawberry smoothie: strawberry, banana, chia, yoghurt and honey. Served in summer."],
+  ["Muzlu Smoothie",270,"Muz, süt, bal ve keten tohumu. Yaz aylarında servis edilir.","Banana smoothie: banana, milk, honey and flaxseed. Served in summer."],
+  ["Matcha Latte",250,"Süt ile servis edilir. Aromalar: "+MA_TR,"Served with milk. Flavours: "+MA_EN],
+  ["Espresso Milk Shake",260,"Double espresso shot ile. İlave şurup seçeneği","With a double espresso shot. Extra syrup available"],
+  ["Matcha Milk Shake",290,"Aromalar: "+MA_TR,"Flavours: "+MA_EN]]}]},
+ {id:"elyapimi",ic:"🍋",tr:"El Yapımı",en:"Homemade",g:[{tr:"El yapımı içecekler",en:"Homemade drinks",i:[
+  ["El Yapımı Limonata",200,"","Homemade lemonade"],["El Yapımı Meyveli Limonata",230,"Mevsimin taze meyveleriyle. Detaylar için çalışan arkadaşımıza danışın.","Homemade fruit lemonade with fresh seasonal fruit. Ask our staff for details."],
+  ["El Yapımı Soğuk Çay",120,"","Homemade iced tea"],["Churchill",85,"","Salted lemon soda"]]}]},
+ {id:"yemek",ic:"🥟",tr:"Bugün Ne Yesek?",en:"What Shall We Eat?",g:[{tr:"Bugün ne yesek?",en:"What shall we eat today?",i:[
+  ["Mantı",380,"El yapımı","Handmade Turkish dumplings"],["Gün Tabağı",450,"3 çay ikram edilir. Özel günleriniz için rezervasyonla hazırlanır.","Day Plate. Comes with 3 complimentary teas; prepared by reservation for special days."]]}]},
+ {id:"tuzlu",ic:"🥐",tr:"Tuzlular",en:"Savoury",g:[{tr:"Tuzlular",en:"Savoury",i:[
+  ["Badem Evi İçli Börek",270,"","Badem Evi stuffed pastry"],["Kıymalı Gül Börek",250,"","Rose pastry with minced meat"],["Ispanaklı Gül Börek",220,"","Rose pastry with spinach"],["Peynirli Gül Börek",190,"","Rose pastry with cheese"],["Patatesli Gül Börek",170,"","Rose pastry with potato"],["Biberli Ekmek",220,"","Pepper bread"]]}]},
+ {id:"tatli",ic:"🍰",tr:"Tatlılar",en:"Desserts",g:[{tr:"Tatlılar",en:"Desserts",i:[
+  ["Lotus Cheesecake",300],["San Sebastian Cheesecake",320,"Belçika çikolatası ile servis edilir.","Served with Belgian chocolate."],
+  ["Mevsimsel Cheesecake",280,"Mevsimin taze meyveleriyle. Detay için çalışan arkadaşımıza danışın.","Seasonal cheesecake with fresh fruit. Ask our staff for details."],
+  ["Browni",280,"Dondurma ile servis edilir.","Brownie, served with ice cream."],["Sufle",280,"Kış aylarında servis edilir.","Soufflé, served in winter."],
+  ["Pinata",150,"Belçika çikolatası ile hazırlanır.","Made with Belgian chocolate."],["Karpatka",360,"Badem Evi'ne özel. Üç adet servis edilir.","Our own recipe. Served as three pieces."],
+  ["Limonlu Tiramisu",280,"Yaz aylarında servis edilir.","Lemon tiramisu, served in summer."],["Magnolia",250,"Detay için çalışan arkadaşımıza danışın.","Ask our staff for details."],
+  ["Bol Çikolatalı Cookie",80,"","Extra-chocolate cookie"],["Haftanın Sürpriz Tatlısı",220,"Detayları çalışan arkadaşımızdan öğrenebilirsiniz.","Surprise dessert of the week. Ask our staff for details."]]}]}
+];
+let LANG="tr", CUR="kahve";
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function renderMenu(){
+  document.getElementById("mtabs").innerHTML=MENU.map(c=>`<button class="mt${c.id===CUR?" on":""}" data-c="${c.id}">${c.ic} ${esc(c[LANG])}</button>`).join("");
+  const c=MENU.find(x=>x.id===CUR);
+  document.getElementById("mlist").innerHTML=c.g.map(g=>`<div class="mg"><h4>${esc(g[LANG])}</h4><ul class="ml">${g.i.map(it=>{
+    const d=LANG==="tr"?it[2]:it[3]; const pr=it[1]==null?`<span class="p ask">${LANG==="tr"?"sorunuz":"ask us"}</span>`:`<span class="p">${it[1]}₺</span>`;
+    return `<li><div><b>${esc(it[0])}</b>${d?`<small>${esc(d)}</small>`:""}</div>${pr}</li>`}).join("")}</ul></div>`).join("");
+  document.querySelectorAll(".mt").forEach(b=>b.onclick=()=>{CUR=b.dataset.c;renderMenu()});
+}
+renderMenu();
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{
+  LANG=b.dataset.l;document.documentElement.lang=LANG;
+  document.querySelectorAll(".lang button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("[data-"+LANG+"]").forEach(e=>{e.innerHTML=e.getAttribute("data-"+LANG)});
+  renderMenu();
+});
 </script>
-</body></html>
+</body>
+</html>
