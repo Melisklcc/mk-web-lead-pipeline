@@ -1,8 +1,8 @@
-# MK WEB · Müşteri Bulma Ajan Hattı
+# MK WEB · Yapay Zekâ Ajanlarıyla Web Sitesi Satış Süreci
 
 🇬🇧 [English version](README.en.md)
 
-Yerel işletmeler için web sitesi satış sürecini yapay zekâ ajanlarıyla yarı otomatik yürüten bir proje: müşteri bulma, taslak site, teklif, mesaj taslağı ve takip. Her adımda insan onayı vardır. Gerçek müşteri verisi çıkarılmış, depo örnek verilerle paylaşılmıştır.
+Yerel işletmeler için web sitesi satış sürecini uçtan uca, yapay zekâ ajanlarıyla yarı otomatik yürüten bir proje: müşteri bulma, taslak site, teklif, mesaj taslağı ve takip. Her adımda insan onayı vardır. Gerçek müşteri verisi çıkarılmış, depo örnek verilerle paylaşılmıştır.
 
 **Tanıtım sayfası:** https://mkweb-portfolyo.meliskilic2828.workers.dev
 

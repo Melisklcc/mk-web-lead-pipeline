@@ -1,4 +1,4 @@
-# MK WEB · Lead Generation Agent Pipeline
+# MK WEB · AI-Agent Web Design Sales Pipeline
 
 🇹🇷 [Türkçe sürüm](README.md)
 
